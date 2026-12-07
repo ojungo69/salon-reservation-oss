@@ -42,10 +42,10 @@
     "types:check": "wrangler types --check"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@cloudflare/vitest-pool-workers": "0.23.0",
     "@playwright/test": "1.65.1",
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.4",
     "typescript": "7.0.2",
     "vitest": "4.1.12",
     "wrangler": "4.156.0"
