@@ -25,6 +25,7 @@ license expressions present in the locked development tree:
 Apache-2.0
 Apache-2.0 AND LGPL-3.0-or-later
 Apache-2.0 AND LGPL-3.0-or-later AND MIT
+BSD-2-Clause
 BSD-3-Clause
 CC0-1.0
 ISC
@@ -39,7 +40,7 @@ texts remain in the installed packages. Run `npm ci && npm run release:audit` af
 change; a new or missing license expression fails the release gate until reviewed.
 
 npm 12 runs dependency install scripts only when `package.json` permits them. This release permits
-only the locked `esbuild@0.28.1`, `esbuild@0.28.2`, `workerd@1.20260815.1` and `workerd@1.20261023.1`
+only the locked `esbuild@0.28.1`, `esbuild@0.28.2`, `workerd@1.20260815.1` and `workerd@1.20261201.1`
 binary setup scripts; dependency updates
 must review and update those exact entries. Public CI additionally installs with `--ignore-scripts`
 and builds against the platform-specific packages already present in the lockfile.
@@ -56,6 +57,11 @@ within PostCSS's existing dependency range.
 
 These patch updates preserve the Workers test harness and runtime versions.
 They add no application runtime dependency and keep the audit threshold.
+
+The `ws` override (8.23.1, MIT) covers GHSA-37g9-w4hg-h9qr: the Vitest pool's
+Miniflare still pins 8.21.0, and 8.23.0 is the first patched release.
+Wrangler 4.171.0 adds `dotenv` 16.3.1 (BSD-2-Clause) as a transitive
+development dependency.
 
 Remove an override only after the chosen upstream toolchain resolves the patched
 dependency without it, and rerun the full check and browser suites.
