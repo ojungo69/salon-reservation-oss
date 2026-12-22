@@ -33,6 +33,7 @@ const ALLOWED_DEPENDENCY_LICENSES = new Set([
   "Apache-2.0",
   "Apache-2.0 AND LGPL-3.0-or-later",
   "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+  "BSD-2-Clause",
   "BSD-3-Clause",
   "CC0-1.0",
   "ISC",
@@ -414,7 +415,7 @@ const auditPackage = () => {
       "esbuild@0.28.2": true,
       fsevents: false,
       "workerd@1.20260815.1": true,
-      "workerd@1.20261023.1": true,
+      "workerd@1.20261201.1": true,
     })
   ) {
     fail("install-script allowlist drift");
